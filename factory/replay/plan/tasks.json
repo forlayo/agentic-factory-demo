@@ -1,0 +1,37 @@
+{
+  "spec": "001-room-usage-report",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Load sessions from CSV",
+      "goal": "Session model and load_sessions(path) that returns valid sessions and the number of skipped rows.",
+      "acceptance": ["AC-1", "AC-2", "AC-6"],
+      "owns": ["src/meetstats/sessions.py", "tests/test_sessions.py"],
+      "depends_on": []
+    },
+    {
+      "id": "T2",
+      "title": "Hours per room",
+      "goal": "hours_per_room(sessions) with the ordering rules of AC-4.",
+      "acceptance": ["AC-4"],
+      "owns": ["src/meetstats/usage.py", "tests/test_usage.py"],
+      "depends_on": ["T1"]
+    },
+    {
+      "id": "T3",
+      "title": "Busiest hour",
+      "goal": "busiest_hour(sessions) following AC-5, including ties and the empty case.",
+      "acceptance": ["AC-5"],
+      "owns": ["src/meetstats/peak.py", "tests/test_peak.py"],
+      "depends_on": ["T1"]
+    },
+    {
+      "id": "T4",
+      "title": "Report and command line",
+      "goal": "render_report(sessions, skipped) and `python -m meetstats report <csv>` with the errors and exit codes of AC-6 and AC-7.",
+      "acceptance": ["AC-3", "AC-4", "AC-5", "AC-6", "AC-7"],
+      "owns": ["src/meetstats/report.py", "src/meetstats/__main__.py", "tests/test_report.py", "tests/test_cli.py"],
+      "depends_on": ["T2", "T3"]
+    }
+  ]
+}

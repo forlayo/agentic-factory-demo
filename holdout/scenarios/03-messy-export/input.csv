@@ -1,0 +1,7 @@
+room,start,end,device,notes
+ Lab ,2026-11-05T09:00,2026-11-05T10:00,panel-1,padded name
+Lab,2026-11-05T10:00,2026-11-05T09:00,panel-1,ends before it starts
+,2026-11-05T11:00,2026-11-05T12:00,panel-2,no room
+Lab,yesterday,2026-11-05T12:00,panel-1,bad date
+Studio,2026-11-05T09:30,2026-11-05T09:30,panel-3,zero length
+Studio,2026-11-05T09:45,2026-11-05T10:15,panel-3,fine

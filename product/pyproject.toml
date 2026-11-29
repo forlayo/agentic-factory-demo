@@ -1,0 +1,9 @@
+[project]
+name = "meetstats"
+version = "0.1.0"
+description = "Room usage reports from meeting-session exports"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

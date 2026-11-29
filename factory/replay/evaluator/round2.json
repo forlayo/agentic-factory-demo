@@ -1,0 +1,16 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {"id": "AC-1", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-2", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-3", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-4", "implemented": true, "tested": true, "note": "Regression test added for name vs hours order."},
+    {"id": "AC-5", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-6", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-7", "implemented": true, "tested": true, "note": ""}
+  ],
+  "findings": [
+    {"severity": "minor", "criterion": "AC-2", "file": "src/meetstats/sessions.py",
+     "issue": "Rows with more values than headers are accepted silently.", "suggestion": "Consider a spec decision on malformed rows; not required by spec 001."}
+  ]
+}

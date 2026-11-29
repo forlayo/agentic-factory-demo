@@ -1,0 +1,17 @@
+{
+  "verdict": "FAIL",
+  "criteria": [
+    {"id": "AC-1", "implemented": true, "tested": true, "note": "Parametrised invalid-row tests cover each rule."},
+    {"id": "AC-2", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-3", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-4", "implemented": false, "tested": false, "note": "usage.py orders correctly, but report.py re-sorts by room name. Report tests only use the spec example, where both orders coincide."},
+    {"id": "AC-5", "implemented": true, "tested": true, "note": "Tie rule tested in test_peak.py."},
+    {"id": "AC-6", "implemented": true, "tested": true, "note": ""},
+    {"id": "AC-7", "implemented": true, "tested": true, "note": ""}
+  ],
+  "findings": [
+    {"severity": "blocker", "criterion": "AC-4", "file": "src/meetstats/report.py",
+     "issue": "render_report calls sorted() on the output of hours_per_room, so rooms appear A to Z instead of by hours.",
+     "suggestion": "Use the order returned by hours_per_room and add a report test where alphabetical and hours order differ."}
+  ]
+}
